@@ -1,0 +1,105 @@
+/* Contenedor a pantalla completa centrado */
+.login-wrapper {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #0f0f0f; /* opcional, tono oscuro */
+}
+
+/* Tarjeta del login */
+.login-card {
+  width: 100%;
+  max-width: 520px;
+  background: #181818;
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem 1rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  color: #eaeaea;
+}
+
+.title {
+  margin: 0 0 1rem 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Campos */
+.field {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: .85rem;
+}
+.field label {
+  font-size: .85rem;
+  color: #bdbdbd;
+}
+
+/* Botón ocupar ancho completo */
+.w-full { width: 100%; }
+
+/* Error */
+.error {
+  margin-top: .75rem;
+  color: #ff6b6b;
+  font-size: .9rem;
+}
+
+/* Separador */
+.divider {
+  height: 1px;
+  background: #2a2a2a;
+  margin: 1rem 0;
+  border-radius: 1px;
+}
+
+/* Recuadro de credenciales */
+.creds-box {
+  background: #121212;
+  border: 1px solid #2a2a2a;
+  border-radius: .75rem;
+  padding: .75rem;
+}
+
+.creds-header {
+  font-size: .9rem;
+  color: #cfcfcf;
+  margin-bottom: .5rem;
+  font-weight: 600;
+}
+
+.creds-textarea {
+  width: 100%;
+  min-height: 120px;
+  background: #0f0f0f;
+  color: #eaeaea;
+  border: 1px solid #2a2a2a;
+  border-radius: .5rem;
+  padding: .6rem .7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  line-height: 1.35;
+  resize: none;              /* fijo: no redimensionable */
+  cursor: default;           /* sensación de lectura */
+}
+
+.creds-textarea[readonly] {
+  opacity: .95;
+}
+
+.hint {
+  display: block;
+  margin-top: .4rem;
+  color: #9b9b9b;
+  font-size: .8rem;
+}
+
+/* PrimeNG finos */
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-password input {
+  background: #111 !important;
+  color: #eaeaea !important;
+  border: 1px solid #2a2a2a !important;
+}
+:host ::ng-deep .p-button {
+  border-radius: .6rem;
+}
