@@ -1,0 +1,10 @@
+<div class="login-container">
+  <h2>Iniciar Sesión</h2>
+  <div class="p-field">
+    <input pInputText [(ngModel)]="email" placeholder="Email" />
+  </div>
+  <div class="p-field">
+    <input pInputText [(ngModel)]="password" type="password" placeholder="Contraseña" />
+  </div>
+  <button pButton label="Ingresar" (click)="login()"></button>
+</div>

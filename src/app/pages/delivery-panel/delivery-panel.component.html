@@ -1,0 +1,40 @@
+<h2>Panel Delivery</h2>
+
+<div class="topbar">
+  
+  <div class="whoami">👤 {{ displayName }}</div>
+
+  <button pButton label="Cerrar sesión" icon="pi pi-sign-out"
+          severity="danger" (click)="cerrarSesion()"></button>
+</div>
+
+<div class="map-card">
+  <div #mapEl id="map-delivery" class="map"></div>
+</div>
+
+<p-table [value]="paquetes" [tableStyle]="{ 'min-width': '40rem' }">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>ID</th>
+      <th>Dirección</th>
+      <th>Status</th>
+      <th>Acciones</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-paq>
+    <tr>
+      <td>{{ paq.id }}</td>
+      <td>{{ paq.direccion_entrega }}</td>
+      <td>{{ paq.status }}</td>
+      <td class="acciones">
+        <button pButton size="small" label="En tránsito"
+                (click)="cambiarEstado(paq.id, 'En transito')"></button>
+        <button pButton size="small" label="Entregado"
+                (click)="cambiarEstado(paq.id, 'Entregado')"></button>
+        <button pButton size="small" label="Regresado"
+                (click)="cambiarEstado(paq.id, 'Regresado')"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

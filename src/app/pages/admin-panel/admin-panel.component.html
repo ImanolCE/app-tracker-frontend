@@ -1,0 +1,61 @@
+<h2>Panel Admin</h2>
+
+<div class="admin-page">
+  <!-- Topbar: contadores + logout -->
+  <div class="topbar">
+    <div class="stats">
+      <!-- usa contadores filtrados -->
+      <p-tag [value]="'Working: ' + workingCount" severity="success"></p-tag>
+      <p-tag [value]="'Off: ' + offCount" severity="secondary"></p-tag>
+    </div>
+    <button pButton label="Cerrar sesión" icon="pi pi-sign-out" severity="danger" (click)="cerrarSesion()"></button>
+  </div>
+
+  <div class="map-card">
+    <div #mapEl id="adminMap" class="map"></div>
+  </div>
+
+  <div class="table-wrap">
+    <!-- usa la lista filtrada -->
+    <p-table [value]="deliveriesFiltered" [tableStyle]="{ 'min-width': '50rem' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Nombre</th>
+          <th>Status</th>
+          <th>Lat</th>
+          <th>Lng</th>
+          <th>Paquetes</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-d>
+        <tr>
+          <td>{{ d.nombre }}</td>
+          <td>
+            <p-tag [value]="d.status ?? '—'"
+                   [severity]="d.status === 'working' ? 'success' : 'secondary'"></p-tag>
+          </td>
+          <td>{{ d.lat ?? '—' }}</td>
+          <td>{{ d.lng ?? '—' }}</td>
+          <td>{{ paqueteCounts[d.usuario_id] ?? 0 }}</td>
+          <td>
+            <button pButton label="Asignar Paquete" size="small"
+                    (click)="abrirModal(d.usuario_id)"></button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-dialog header="Asignar Paquete" [(visible)]="displayModal" [modal]="true" [style]="{width:'420px'}">
+  <div class="dialog-body">
+    <label>Dirección de entrega</label>
+    <input pInputText [(ngModel)]="direccionEntrega" placeholder="Calle, número, ciudad" />
+    <div class="actions">
+      <button pButton label="Cancelar" severity="secondary" (click)="displayModal=false"></button>
+      <button pButton label="Asignar" (click)="asignarPaquete()"></button>
+    </div>
+  </div>
+</p-dialog>
